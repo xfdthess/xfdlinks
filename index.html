@@ -4,9 +4,9 @@
         <meta charset="utf-8">
         <link href="assets/css/style.css" rel="stylesheet">
         <meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0'>
-        <link rel="shortcut icon" href="assets/images/favicon.png" type="image/webp">
-        <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicon.png">
-        <link rel="icon" href="assets/images/favicon.png" type="image/webp">
+        <link rel="shortcut icon" href="assets/images/logo.png" type="image/png">
+        <link rel="apple-touch-icon" sizes="180x180" href="assets/images/logo.png">
+        <link rel="icon" href="assets/images/logo.png" type="image/png">
         <title>ΧΦΔ Θεσσαλονίκης</title>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     </head>
@@ -24,20 +24,27 @@
             <input type="hidden" value="null" id="is-featured">
             <canvas id="bg-canvas" class="background-overlay"></canvas>
 
-            <div class="mt-48 page-full-wrap relative">
+            <div class="mt-48 page-full-wrap relative" style="max-width: 880px !important; width: 100%;">
                 <input type="hidden" value="creator-page" id="page-type">
                 <img class="display-image m-auto" data-src="assets/images/logo.png" src="assets/images/logo.png" alt="ΧΦΔ Θεσσαλονίκης"/>
                 <h2 class="page-title page-text-color page-text-font mt-16 text-center">Χριστιανική Φοιτητική Δράση</h2>
                 
-                <!-- Ρυθμίσεις εμφάνισης για τα τετράγωνα κουμπιά -->
                 <style>
+                    .main-layout {
+                        display: flex;
+                        flex-wrap: wrap;
+                        justify-content: center;
+                        align-items: stretch;
+                        gap: 24px;
+                        margin-top: 28px;
+                        padding: 0 15px 40px 15px;
+                    }
                     .square-grid {
+                        flex: 1 1 320px;
+                        max-width: 400px;
                         display: grid;
                         grid-template-columns: repeat(2, 1fr);
                         gap: 16px;
-                        max-width: 420px; /* Κρατάει ωραίο μέγεθος και σε υπολογιστή */
-                        margin: 24px auto 0 auto; /* Κεντράρει το πλέγμα */
-                        padding: 0 15px;
                     }
                     .square-btn {
                         border-radius: 18px;
@@ -66,37 +73,232 @@
                         font-size: 16px;
                         text-align: center;
                     }
+
+                    /* Πινακάκι Ανακοινώσεων */
+                    .announcements-card {
+                        flex: 1 1 320px;
+                        max-width: 400px;
+                        background: rgba(255, 255, 255, 0.07);
+                        backdrop-filter: blur(10px);
+                        -webkit-backdrop-filter: blur(10px);
+                        border: 1px solid rgba(255, 255, 255, 0.16);
+                        border-radius: 18px;
+                        padding: 22px;
+                        color: white;
+                        font-family: 'Inter', sans-serif;
+                        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+                        box-sizing: border-box;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: center;
+                    }
+                    .announcements-header {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        margin-bottom: 16px;
+                        padding-bottom: 10px;
+                        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+                    }
+                    .announcements-title {
+                        font-size: 18px;
+                        font-weight: 700;
+                        margin: 0;
+                        letter-spacing: 0.3px;
+                    }
+                    .back-btn {
+                        background: rgba(255, 255, 255, 0.12);
+                        color: white;
+                        border: none;
+                        border-radius: 8px;
+                        padding: 5px 10px;
+                        font-size: 12px;
+                        font-family: 'Inter', sans-serif;
+                        cursor: pointer;
+                        transition: background 0.2s;
+                    }
+                    .back-btn:hover {
+                        background: rgba(255, 255, 255, 0.25);
+                    }
+
+                    /* Ερώτηση Επιλογής */
+                    .choice-box {
+                        text-align: center;
+                        padding: 20px 0;
+                    }
+                    .choice-question {
+                        font-size: 17px;
+                        font-weight: 600;
+                        margin-bottom: 20px;
+                        line-height: 1.4;
+                    }
+                    .choice-buttons {
+                        display: flex;
+                        gap: 12px;
+                        justify-content: center;
+                    }
+                    .choice-btn {
+                        flex: 1;
+                        padding: 14px 12px;
+                        border: 1px solid rgba(255, 255, 255, 0.25);
+                        border-radius: 12px;
+                        background: rgba(255, 255, 255, 0.1);
+                        color: white;
+                        font-family: 'Inter', sans-serif;
+                        font-size: 15px;
+                        font-weight: 600;
+                        cursor: pointer;
+                        transition: all 0.2s ease;
+                    }
+                    .choice-btn:hover {
+                        background: #38bdf8;
+                        color: #0f172a;
+                        border-color: #38bdf8;
+                        transform: translateY(-2px);
+                    }
+
+                    /* Κάρτες Δράσεων */
+                    .event-item {
+                        background: rgba(255, 255, 255, 0.06);
+                        border-left: 3px solid #38bdf8;
+                        border-radius: 10px;
+                        padding: 12px 14px;
+                        margin-bottom: 12px;
+                    }
+                    .event-item:last-child {
+                        margin-bottom: 0;
+                    }
+                    .event-day {
+                        font-size: 11px;
+                        font-weight: 700;
+                        text-transform: uppercase;
+                        color: #38bdf8;
+                        letter-spacing: 0.6px;
+                        margin-bottom: 4px;
+                    }
+                    .event-name {
+                        font-size: 15px;
+                        font-weight: 600;
+                        margin-bottom: 3px;
+                    }
+                    .event-details {
+                        font-size: 13px;
+                        color: rgba(255, 255, 255, 0.75);
+                    }
                 </style>
 
-                <!-- Το νέο πλέγμα με τα 4 τετράγωνα -->
-                <div class="square-grid">
-                    
-                    <!-- Spotify -->
-                    <a target="_blank" class="square-btn" style="background-color: #043b0a;" href="https://open.spotify.com/show/1wZhzBug1KddVr4WzmWpBI?si=d6a672189bf74823">
-                        <img class="square-icon" src="https://cdn.simpleicons.org/spotify/white" alt="Spotify">
-                        <span class="square-text">Spotify</span>
-                    </a>
+                <div class="main-layout">
 
-                    <!-- YouTube -->
-                    <a target="_blank" class="square-btn" style="background-color: #c70d0d;" href="https://www.youtube.com/@xfdthess">
-                        <img class="square-icon" src="https://cdn.simpleicons.org/youtube/white" alt="YouTube">
-                        <span class="square-text">YouTube</span>
-                    </a>
+                    <!-- Αριστερά: Τα 4 τετράγωνα -->
+                    <div class="square-grid">
+                        <!-- Spotify -->
+                        <a target="_blank" class="square-btn" style="background-color: #043b0a;" href="https://open.spotify.com/show/1wZhzBug1KddVr4WzmWpBI?si=d6a672189bf74823">
+                            <img class="square-icon" src="https://cdn.simpleicons.org/spotify/white" alt="Spotify">
+                            <span class="square-text">Spotify</span>
+                        </a>
 
-                    <!-- Instagram -->
-                    <a target="_blank" class="square-btn" style="background-color: #c46812;" href="https://www.instagram.com/xfdthess/">
-                        <img class="square-icon" src="https://cdn.simpleicons.org/instagram/white" alt="Instagram">
-                        <span class="square-text">Instagram</span>
-                    </a>
+                        <!-- YouTube -->
+                        <a target="_blank" class="square-btn" style="background-color: #c70d0d;" href="https://www.youtube.com/@xfdthess">
+                            <img class="square-icon" src="https://cdn.simpleicons.org/youtube/white" alt="YouTube">
+                            <span class="square-text">YouTube</span>
+                        </a>
 
-                    <!-- Facebook -->
-                    <a target="_blank" class="square-btn" style="background-color: #1816b5;" href="https://www.facebook.com/xfdthess">
-                        <img class="square-icon" src="https://cdn.simpleicons.org/facebook/white" alt="Facebook">
-                        <span class="square-text">Facebook</span>
-                    </a>
+                        <!-- Instagram -->
+                        <a target="_blank" class="square-btn" style="background-color: #c46812;" href="https://www.instagram.com/xfdthess/">
+                            <img class="square-icon" src="https://cdn.simpleicons.org/instagram/white" alt="Instagram">
+                            <span class="square-text">Instagram</span>
+                        </a>
+
+                        <!-- Facebook -->
+                        <a target="_blank" class="square-btn" style="background-color: #1816b5;" href="https://www.facebook.com/xfdthess">
+                            <img class="square-icon" src="https://cdn.simpleicons.org/facebook/white" alt="Facebook">
+                            <span class="square-text">Facebook</span>
+                        </a>
+                    </div>
+
+                    <!-- Δεξιά: Πινακάκι Δράσεων με Επιλογή -->
+                    <div class="announcements-card">
+                        
+                        <!-- 1. Αρχική οθόνη με την ερώτηση -->
+                        <div id="choice-screen" class="choice-box">
+                            <div class="choice-question">Δράσεις Εβδομάδας<br><span style="font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.8);">Είσαι φοιτητής ή φοιτήτρια;</span></div>
+                            <div class="choice-buttons">
+                                <button class="choice-btn" onclick="showEvents('foitites')">Φοιτητής</button>
+                                <button class="choice-btn" onclick="showEvents('foititries')">Φοιτήτρια</button>
+                            </div>
+                        </div>
+
+                        <!-- 2. Δράσεις για ΦΟΙΤΗΤΕΣ -->
+                        <div id="events-foitites" style="display: none;">
+                            <div class="announcements-header">
+                                <h3 class="announcements-title">Δράσεις Φοιτητών</h3>
+                                <button class="back-btn" onclick="showChoice()">← Αλλαγή</button>
+                            </div>
+                            <div class="event-item">
+                                <div class="event-day">Τετάρτη • 19:00</div>
+                                <div class="event-name">Συνάντηση Φοιτητών</div>
+                                <div class="event-details">Στον χώρο της ΧΦΔ</div>
+                            </div>
+                            <div class="event-item">
+                                <div class="event-day">Παρασκευή • 20:00</div>
+                                <div class="event-name">Ομάδα Συζήτησης</div>
+                                <div class="event-details">Θέμα: Επίκαιροι προβληματισμοί</div>
+                            </div>
+                            <div class="event-item">
+                                <div class="event-day">Κυριακή • 11:00</div>
+                                <div class="event-name">Κυριακάτικος Καφές</div>
+                                <div class="event-details">Μετά τη Θεία Λειτουργία</div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Δράσεις για ΦΟΙΤΗΤΡΙΕΣ -->
+                        <div id="events-foititries" style="display: none;">
+                            <div class="announcements-header">
+                                <h3 class="announcements-title">Δράσεις Φοιτητριών</h3>
+                                <button class="back-btn" onclick="showChoice()">← Αλλαγή</button>
+                            </div>
+                            <div class="event-item">
+                                <div class="event-day">Τρίτη • 18:30</div>
+                                <div class="event-name">Συνάντηση Φοιτητριών</div>
+                                <div class="event-details">Στον χώρο της ΧΦΔ</div>
+                            </div>
+                            <div class="event-item">
+                                <div class="event-day">Πέμπτη • 19:30</div>
+                                <div class="event-name">Κύκλος Μελέτης</div>
+                                <div class="event-details">Θέμα: Προσωπική ανάπτυξη & πίστη</div>
+                            </div>
+                            <div class="event-item">
+                                <div class="event-day">Κυριακή • 11:00</div>
+                                <div class="event-name">Κυριακάτικος Καφές</div>
+                                <div class="event-details">Μετά τη Θεία Λειτουργία</div>
+                            </div>
+                        </div>
+
+                    </div>
 
                 </div>
             </div>
         </div>
+
+        <!-- Κώδικας για την εναλλαγή μεταξύ ερώτησης και δράσεων -->
+        <script>
+            function showEvents(group) {
+                document.getElementById('choice-screen').style.display = 'none';
+                document.getElementById('events-foitites').style.display = 'none';
+                document.getElementById('events-foititries').style.display = 'none';
+
+                if (group === 'foitites') {
+                    document.getElementById('events-foitites').style.display = 'block';
+                } else {
+                    document.getElementById('events-foititries').style.display = 'block';
+                }
+            }
+
+            function showChoice() {
+                document.getElementById('events-foitites').style.display = 'none';
+                document.getElementById('events-foititries').style.display = 'none';
+                document.getElementById('choice-screen').style.display = 'block';
+            }
+        </script>
     </body>
 </html>
