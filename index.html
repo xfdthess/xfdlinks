@@ -4,9 +4,9 @@
         <meta charset="utf-8">
         <link href="assets/css/style.css" rel="stylesheet">
         <meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0'>
-        <link rel="shortcut icon" href="assets/images/logo2.png" type="image/png">
-        <link rel="apple-touch-icon" sizes="180x180" href="assets/images/logo2.png">
-        <link rel="icon" href="assets/images/logo2.png" type="image/png">
+        <link rel="shortcut icon" href="assets/images/logo.png" type="image/png">
+        <link rel="apple-touch-icon" sizes="180x180" href="assets/images/logo.png">
+        <link rel="icon" href="assets/images/logo.png" type="image/png">
         <title>ΧΦΔ Θεσσαλονίκης</title>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     </head>
@@ -165,9 +165,6 @@
                         padding: 12px 14px;
                         margin-bottom: 12px;
                     }
-                    .event-item:last-child {
-                        margin-bottom: 0;
-                    }
                     .event-day {
                         font-size: 11px;
                         font-weight: 700;
@@ -184,6 +181,34 @@
                     .event-details {
                         font-size: 13px;
                         color: rgba(255, 255, 255, 0.75);
+                    }
+
+                    /* Κουμπί Viber */
+                    .viber-btn {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 10px;
+                        margin-top: 16px;
+                        padding: 12px 16px;
+                        background-color: #7360f2;
+                        color: white;
+                        text-decoration: none;
+                        border-radius: 12px;
+                        font-family: 'Inter', sans-serif;
+                        font-size: 14px;
+                        font-weight: 600;
+                        box-shadow: 0 4px 12px rgba(115, 96, 242, 0.35);
+                        transition: background-color 0.2s ease, transform 0.2s ease;
+                    }
+                    .viber-btn:hover {
+                        background-color: #5e4ad6;
+                        transform: translateY(-2px);
+                    }
+                    .viber-icon {
+                        width: 20px;
+                        height: 20px;
+                        object-fit: contain;
                     }
                 </style>
 
@@ -249,6 +274,12 @@
                                 <div class="event-name">Κυριακάτικος Καφές</div>
                                 <div class="event-details">Μετά τη Θεία Λειτουργία</div>
                             </div>
+
+                            <!-- Κουμπί Viber Φοιτητών -->
+                            <a target="_blank" rel="noopener noreferrer" class="viber-btn" href="https://invite.viber.com/?g2=AQBRynbKZg3z4VGUCl0T%2BIC5V8cDN8qpSDn24QMGKpLHXyTSgsqvXbdp97ZvwmpD">
+                                <img class="viber-icon" src="https://cdn.simpleicons.org/viber/white" alt="Viber">
+                                <span>Μπες στην ομαδική Viber Φοιτητών</span>
+                            </a>
                         </div>
 
                         <!-- 3. Δράσεις για ΦΟΙΤΗΤΡΙΕΣ -->
@@ -272,6 +303,12 @@
                                 <div class="event-name">Κυριακάτικος Καφές</div>
                                 <div class="event-details">Μετά τη Θεία Λειτουργία</div>
                             </div>
+
+                            <!-- Κουμπί Viber Φοιτητριών -->
+                            <a target="_blank" rel="noopener noreferrer" class="viber-btn" href="https://invite.viber.com/?g2=AQBR7fVOlHoATVVuPcbncBq%2FKb3rwH4WQB9287jxlqn7oKxYqbEAFQhCDhKX0jtI">
+                                <img class="viber-icon" src="https://cdn.simpleicons.org/viber/white" alt="Viber">
+                                <span>Μπες στην ομαδική Viber Φοιτητριών</span>
+                            </a>
                         </div>
 
                     </div>
@@ -280,7 +317,6 @@
             </div>
         </div>
 
-        <!-- Κώδικας για την εναλλαγή μεταξύ ερώτησης και δράσεων -->
         <script>
             function showEvents(group) {
                 document.getElementById('choice-screen').style.display = 'none';
